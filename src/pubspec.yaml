@@ -7,5 +7,9 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  firebase_core: any
+  firebase_auth: any
+  cloud_firestore: any
+  url_launcher: any
 flutter:
   uses-material-design: true
