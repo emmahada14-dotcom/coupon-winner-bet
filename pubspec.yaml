@@ -11,5 +11,6 @@ dependencies:
   firebase_auth: any
   cloud_firestore: any
   url_launcher: any
+  image_picker: any
 flutter:
   uses-material-design: true
