@@ -21,7 +21,7 @@ jobs:
           cp main.dart app/lib/main.dart
           cp release.jks app/android/app/release.jks
           sed -i 's/android:label="[^"]*"/android:label="Coupon Winner Bet"/' app/android/app/src/main/AndroidManifest.xml
-          sed -i '0,/<application/s//<uses-permission android:name="android.permission.INTERNET"\/>\n    <application/' app/android/app/src/main/AndroidManifest.xml
+          sed -i '0,/<application/s//<uses-permission android:name="android.permission.INTERNET"\/>\n    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"\/>\n    <application/' app/android/app/src/main/AndroidManifest.xml
           sed -i 's/minSdk = flutter.minSdkVersion/minSdk = 24/; s/minSdkVersion flutter.minSdkVersion/minSdkVersion 24/' app/android/app/build.gradle*
           sed -i '0,/android {/s//android {\n    lint {\n        checkReleaseBuilds = false\n        abortOnError = false\n    }/' app/android/app/build.gradle*
           python3 - <<'PY'
