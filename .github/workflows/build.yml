@@ -19,12 +19,28 @@ jobs:
           rm -rf app/test
           cp pubspec.yaml app/pubspec.yaml
           cp main.dart app/lib/main.dart
+          cp release.jks app/android/app/release.jks
           sed -i 's/android:label="[^"]*"/android:label="Coupon Winner Bet"/' app/android/app/src/main/AndroidManifest.xml
           sed -i '0,/<application/s//<uses-permission android:name="android.permission.INTERNET"\/>\n    <application/' app/android/app/src/main/AndroidManifest.xml
           sed -i 's/minSdk = flutter.minSdkVersion/minSdk = 24/; s/minSdkVersion flutter.minSdkVersion/minSdkVersion 24/' app/android/app/build.gradle*
           sed -i '0,/android {/s//android {\n    lint {\n        checkReleaseBuilds = false\n        abortOnError = false\n    }/' app/android/app/build.gradle*
+          python3 - <<'PY'
+          import glob
+          p = glob.glob('app/android/app/build.gradle*')[0]
+          s = open(p).read()
+          if p.endswith('.kts'):
+              block = '    signingConfigs {\n        create("release") {\n            storeFile = file("release.jks")\n            storePassword = System.getenv("KEY_PASSWORD")\n            keyAlias = "upload"\n            keyPassword = System.getenv("KEY_PASSWORD")\n        }\n    }\n'
+              s = s.replace('signingConfig = signingConfigs.getByName("debug")', 'signingConfig = signingConfigs.getByName("release")')
+          else:
+              block = '    signingConfigs {\n        release {\n            storeFile file("release.jks")\n            storePassword System.getenv("KEY_PASSWORD")\n            keyAlias "upload"\n            keyPassword System.getenv("KEY_PASSWORD")\n        }\n    }\n'
+              s = s.replace('signingConfig signingConfigs.debug', 'signingConfig signingConfigs.release')
+          s = s.replace('    buildTypes {', block + '    buildTypes {', 1)
+          open(p, 'w').write(s)
+          PY
       - name: Build APK
         working-directory: app
+        env:
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
           flutter pub get
           flutter build apk --release
