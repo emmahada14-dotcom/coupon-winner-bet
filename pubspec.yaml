@@ -1,0 +1,18 @@
+name: coupon_winner_bet
+description: Coupon Winner Bet
+publish_to: 'none'
+version: 1.3.0+4
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+dependencies:
+  flutter:
+    sdk: flutter
+  firebase_core: any
+  firebase_auth: any
+  cloud_firestore: any
+  url_launcher: any
+  image_picker: any
+  firebase_messaging: any
+  package_info_plus: any
+flutter:
+  uses-material-design: true
